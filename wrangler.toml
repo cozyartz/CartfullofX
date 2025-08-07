@@ -1,0 +1,33 @@
+name = "cartfullofx-image-protection"
+main = "src/workers/image-protection.js"
+compatibility_date = "2024-08-07"
+
+# Image protection worker configuration
+[env.production]
+name = "cartfullofx-image-protection"
+routes = [
+  { pattern = "cartfullofx.com/static/*", zone_name = "cartfullofx.com" },
+  { pattern = "www.cartfullofx.com/static/*", zone_name = "cartfullofx.com" },
+  { pattern = "cartfullofx.com/images/*", zone_name = "cartfullofx.com" },
+  { pattern = "www.cartfullofx.com/images/*", zone_name = "cartfullofx.com" }
+]
+
+[env.development]
+name = "cartfullofx-image-protection-dev"
+
+# Environment variables for image protection
+[vars]
+ALLOWED_REFERERS = "cartfullofx.com,www.cartfullofx.com,localhost:3000"
+WATERMARK_TEXT = "© Cart Full of X"
+MAX_IMAGE_AGE = "3600"
+
+# KV namespace for tracking image access
+[[kv_namespaces]]
+binding = "IMAGE_ACCESS_LOG"
+id = "placeholder-kv-namespace-id"
+preview_id = "placeholder-preview-kv-namespace-id"
+
+# To set up:
+# 1. Run: wrangler kv:namespace create "IMAGE_ACCESS_LOG"
+# 2. Run: wrangler kv:namespace create "IMAGE_ACCESS_LOG" --preview
+# 3. Replace the placeholder IDs above with the actual IDs from the output
