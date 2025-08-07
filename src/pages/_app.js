@@ -17,36 +17,46 @@ function MyApp({ Component, pageProps, commonData }) {
   const { mainNavigation, locale } = commonData;
 
   /**
-   * Customise these values to match your site
-   * Read more here: https://github.com/garmeeh/next-seo#default-seo-configuration
+   * SEO settings for Cart Full of X
    */
   const SEOSettings = {
-    // openGraph: {
-    //   type: 'website',
-    //   locale: locale.appLanguage,
-    //   url: 'https://www.url.ie/',
-    //   site_name: 'SiteName'
-    // },
-    // twitter: {
-    //   handle: '@handle',
-    //   site: '@site',
-    //   cardType: 'summary_large_image'
-    // }
+    title: 'Cart Full of X - Personal Discoveries & Gear Reviews',
+    description:
+      'Exploring finds, hauls, projects, and gear - from Costco runs to tech experiments. Real discoveries from a tinkerer, deal-hunter, and hobbyist.',
+    openGraph: {
+      type: 'website',
+      locale: locale?.appLanguage || 'en-US',
+      url: 'https://cartfullofx.com/',
+      site_name: 'Cart Full of X',
+      title: 'Cart Full of X - Personal Discoveries & Gear Reviews',
+      description:
+        'Exploring finds, hauls, projects, and gear - from Costco runs to tech experiments.',
+      images: [
+        {
+          url: 'https://cartfullofx.com/static/xlogo640.png',
+          width: 640,
+          height: 640,
+          alt: 'Cart Full of X Logo'
+        }
+      ]
+    },
+    twitter: {
+      cardType: 'summary_large_image'
+    },
+    additionalMetaTags: [
+      {
+        name: 'viewport',
+        content: 'width=device-width, initial-scale=1.0'
+      },
+      {
+        name: 'theme-color',
+        content: '#0a0e13'
+      }
+    ]
   };
 
   return (
     <>
-      {/*crystallize-boilerplates-topbar-start*/}
-      <div
-        dangerouslySetInnerHTML={{
-          __html: `
-          <div id="cr-boilers" style="height: 52px;">
-            <script>(function () {const d = document.createElement('script');d.src='https://crystallize.com/static-min/scripts/boilerplate-topbar.min.js';d.defer=true;document.head.appendChild(d);}())</script>
-          </div>
-          `
-        }}
-      />
-      {/*crystallize-boilerplates-topbar-end*/}
       <DefaultSeo {...SEOSettings} />
       <QueryClientProvider client={queryClient}>
         <SettingsProvider mainNavigation={mainNavigation}>
@@ -110,13 +120,24 @@ MyApp.getInitialProps = async function (appContext) {
     console.error(error);
     console.warn('Could not fetch common page data');
 
-    // Fallback values
+    // Fallback values with custom CartfullofX navigation
     return {
       ...appProps,
       commonData: {
-        mainNavigation: [],
+        mainNavigation: [
+          { name: 'Projects', path: '/category/projects', type: 'folder' },
+          {
+            name: 'Finds & Hauls',
+            path: '/category/finds-hauls',
+            type: 'folder'
+          },
+          { name: 'Unboxings', path: '/category/unboxings', type: 'folder' },
+          { name: 'Deals', path: '/category/deals', type: 'folder' },
+          { name: 'Reviews', path: '/category/reviews', type: 'folder' },
+          { name: 'Gear', path: '/category/gear', type: 'folder' }
+        ],
         locale: defaultLocale,
-        tenant: {}
+        tenant: { name: 'Cart Full of X' }
       }
     };
   }

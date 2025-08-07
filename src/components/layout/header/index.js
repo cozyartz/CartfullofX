@@ -39,8 +39,14 @@ export default function Header({ simple, preview }) {
       )}
       <Outer simple={simple}>
         <Link href="/" passHref>
-          <Logo aria-label="Logo">
-            <img src="/static/shop-logo.svg" alt="" width="207" height="35" />
+          <Logo aria-label="Cart Full of X">
+            <img
+              src="/static/xlogo640.png"
+              alt="Cart Full of X"
+              width="40"
+              height="40"
+            />
+            <span className="brand-name">Cart Full of X</span>
           </Logo>
         </Link>
         <Nav open={navOpen}>

@@ -12,6 +12,9 @@ export const Outer = styled.header`
   align-items: center;
   position: relative;
   margin: 0 auto 50px;
+  background: rgba(10, 14, 19, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 
   ${responsive.smAndLess} {
     padding: 10px 65px 10px 10px;
@@ -22,20 +25,49 @@ export const Outer = styled.header`
 `;
 
 export const Logo = styled.a`
-  height: 84px;
-  display: block;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   object-fit: contain;
   position: relative;
   z-index: 99;
-  img,
-  svg {
-    display: block;
-    height: 100%;
+  text-decoration: none;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
   }
+
+  img {
+    height: 40px;
+    width: 40px;
+    border-radius: 8px;
+  }
+
+  .brand-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #64ffda 0%, #1de9b6 50%, #00bcd4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    white-space: nowrap;
+  }
+
   ${responsive.xs} {
     height: 40px;
-    width: 110px;
+    gap: 8px;
     margin-left: 25px;
+
+    img {
+      height: 32px;
+      width: 32px;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+    }
   }
 `;
 
