@@ -162,6 +162,36 @@ export default function ProductShowcase({
 export const sampleProducts = [
   {
     id: '1',
+    title: 'ESP32-CAM WiFi + Bluetooth Camera Module',
+    description:
+      'Ultra-compact camera module with WiFi and Bluetooth. Perfect for IoT projects and surveillance systems.',
+    image: null,
+    price: 9.99,
+    originalPrice: null,
+    productUrl: 'https://amazon.com/dp/B07S5PVZKV',
+    asin: 'B07S5PVZKV',
+    category: PRODUCT_CATEGORIES.ELECTRONICS,
+    store: 'Amazon',
+    featured: true,
+    dealExpiry: null
+  },
+  {
+    id: '2',
+    title: 'HC-SR505 Mini Infrared PIR Motion Sensor',
+    description:
+      'Tiny PIR motion sensor perfect for security cameras and automation projects. Ultra-low power consumption.',
+    image: null,
+    price: 6.99,
+    originalPrice: null,
+    productUrl: 'https://amazon.com/dp/B07KZW86YR',
+    asin: 'B07KZW86YR',
+    category: PRODUCT_CATEGORIES.ELECTRONICS,
+    store: 'Amazon',
+    featured: true,
+    dealExpiry: null
+  },
+  {
+    id: '3',
     title: 'Anker PowerCore 10000 Portable Charger',
     description:
       'Compact 10000mAh power bank perfect for daily carry. Fast charging for all devices.',
@@ -172,11 +202,11 @@ export const sampleProducts = [
     asin: 'B019GJLER8',
     category: PRODUCT_CATEGORIES.TECH_GADGETS,
     store: 'Amazon',
-    featured: true,
+    featured: false,
     dealExpiry: null
   },
   {
-    id: '2',
+    id: '4',
     title: 'Instant Pot Duo 7-in-1 Electric Pressure Cooker',
     description:
       'Multi-use programmable pressure cooker. Great for meal prep and quick dinners.',
@@ -191,7 +221,7 @@ export const sampleProducts = [
     dealExpiry: new Date('2025-08-15')
   },
   {
-    id: '3',
+    id: '5',
     title: "Klein Tools Electrician's Scissors",
     description:
       'Heavy-duty scissors with comfortable grips. Essential for any toolbox.',

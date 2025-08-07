@@ -402,10 +402,30 @@ export const RecentPosts = styled.div`
     border: 1px solid rgba(255, 255, 255, 0.1);
     transition: all 0.3s ease;
 
+    &.featured {
+      border: 2px solid rgba(100, 255, 218, 0.5);
+      background: rgba(100, 255, 218, 0.05);
+      position: relative;
+
+      &::before {
+        content: '⭐';
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        font-size: 1.2rem;
+        z-index: 1;
+      }
+    }
+
     &:hover {
       transform: translateY(-4px);
       border-color: rgba(100, 255, 218, 0.3);
       background: rgba(255, 255, 255, 0.08);
+
+      &.featured {
+        border-color: rgba(100, 255, 218, 0.7);
+        background: rgba(100, 255, 218, 0.1);
+      }
     }
 
     .post-image {
@@ -460,6 +480,23 @@ export const RecentPosts = styled.div`
         span {
           &:nth-child(even) {
             opacity: 0.5;
+          }
+        }
+      }
+
+      .read-more {
+        margin-top: 1rem;
+
+        .read-link {
+          color: #64ffda;
+          text-decoration: none;
+          font-weight: 600;
+          font-size: 0.9rem;
+          transition: all 0.3s ease;
+
+          &:hover {
+            color: #1de9b6;
+            text-decoration: underline;
           }
         }
       }

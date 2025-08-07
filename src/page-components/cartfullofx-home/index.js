@@ -152,7 +152,35 @@ export default function CartfullofXHome({ data, preview }) {
                 />
               ) : (
                 <div className="placeholder-posts">
-                  {/* Placeholder content while CMS is being set up */}
+                  {/* Featured first blog post */}
+                  <div className="post-card featured">
+                    <div className="post-image">📹</div>
+                    <div className="post-content">
+                      <span className="category">Projects</span>
+                      <h3>Building a Smart Bird Feeder Cam with ESP32-CAM</h3>
+                      <p>
+                        My first official project: AI-powered camera for
+                        backyard bird watching using ESP32-CAM and Cloudflare
+                        Workers AI...
+                      </p>
+                      <div className="meta">
+                        <span>Today</span>
+                        <span>•</span>
+                        <span>Featured</span>
+                        <span>•</span>
+                        <span>Project #1</span>
+                      </div>
+                      <div className="read-more">
+                        <a
+                          href="/posts/esp32-cam-smart-bird-feeder"
+                          className="read-link"
+                        >
+                          Read Full Project →
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
                   <div className="post-card">
                     <div className="post-image">🧸</div>
                     <div className="post-content">
@@ -162,26 +190,9 @@ export default function CartfullofXHome({ data, preview }) {
                         Found this massive teddy bear at Costco for $19.99...
                       </p>
                       <div className="meta">
-                        <span>2 days ago</span>
+                        <span>Coming Soon</span>
                         <span>•</span>
                         <span>$19.99</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="post-card">
-                    <div className="post-image">🔌</div>
-                    <div className="post-content">
-                      <span className="category">Projects</span>
-                      <h3>ESP32 WiFi Plant Monitor Build</h3>
-                      <p>
-                        Building a smart plant watering system with moisture
-                        sensors...
-                      </p>
-                      <div className="meta">
-                        <span>5 days ago</span>
-                        <span>•</span>
-                        <span>In Progress</span>
                       </div>
                     </div>
                   </div>
@@ -196,7 +207,7 @@ export default function CartfullofXHome({ data, preview }) {
                         AliExpress...
                       </p>
                       <div className="meta">
-                        <span>1 week ago</span>
+                        <span>Coming Soon</span>
                         <span>•</span>
                         <span>$12.49</span>
                       </div>
