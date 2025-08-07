@@ -1,13 +1,13 @@
 {
-  "name": "crystallize-nextjs-boilerplate",
-  "version": "7.1.0",
+  "name": "cartfullofx",
+  "version": "2.0.0",
   "license": "MIT",
-  "description": "Crystallize headless ecommerce boilerplate using next.js",
+  "description": "Cart Full of X - Personal discoveries blog: finds, hauls, projects, and gear reviews",
   "engines": {
     "node": ">=12.10"
   },
   "repository": {
-    "url": "git@github.com:CrystallizeAPI/crystallize-nextjs-boilerplate.git",
+    "url": "git@github.com:cozyartz/CartfullofX.git",
     "type": "git"
   },
   "scripts": {
